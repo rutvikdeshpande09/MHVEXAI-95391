@@ -49,6 +49,9 @@ class PostprocessYOLO:
             2: "BlueYellowPin",
             3: "YellowPin",
             4: "RedBluePin",
+            5: "BlueToggle",
+            6: "RedToggle",
+            7: "YellowToggle",
         }
         self.input_resolution = (320, 320)
 

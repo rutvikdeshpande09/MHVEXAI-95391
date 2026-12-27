@@ -15,6 +15,7 @@
 
 enum OBJECT {
     RedYellowPin,
+    BallRedRedYellowPin,
     Cup,
     BlueYellowPin,
     YellowPin,

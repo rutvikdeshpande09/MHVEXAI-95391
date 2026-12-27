@@ -68,7 +68,8 @@ void auto_Isolation(void) {
   // Optional wait to allow for calibration
   waitUntil(!(GPS.isCalibrating()));
 
-  goToObject(OBJECT::YellowToggle);
+  goToObject(OBJECT::BlueToggle);
+  /*
   runIntake(directionType::fwd, 3, true);
   goToGoal();
   Drivetrain.driveFor(-115, distanceUnits::cm);
@@ -76,6 +77,7 @@ void auto_Isolation(void) {
   runIntake(directionType::fwd, 5, false);
   // Back off from the goal
   Drivetrain.driveFor(30, distanceUnits::cm);
+  */
 
 }
 

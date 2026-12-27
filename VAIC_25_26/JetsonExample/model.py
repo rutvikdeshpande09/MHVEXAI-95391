@@ -12,6 +12,9 @@ CLASS_NAMES = {
     2: "BlueYellowPin",
     3: "YellowPin",
     4: "RedBluePin",
+    5: "BlueToggle",
+    6: "RedToggle",
+    7: "YellowToggle",
 }
 
 class rawDetection:

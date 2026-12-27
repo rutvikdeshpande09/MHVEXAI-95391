@@ -81,6 +81,9 @@ export const config = {
       [Element.BlueYellowPin]: images.elements.pin,
       [Element.YellowPin]: images.elements.pin,
       [Element.RedBluePin]: images.elements.pin,
+      [Element.BlueToggle]: images.elements.pin,
+      [Element.RedToggle]: images.elements.pin,
+      [Element.YellowToggle]: images.elements.pin,
     },
     size: {
       [Element.RedYellowPin]: {
@@ -108,6 +111,21 @@ export const config = {
         width: 0.08255,
         scale: 2.0
       },
+      [Element.BlueToggle]: {
+        height: 0.08255,
+        width: 0.08255,
+        scale: 2.0
+      },
+      [Element.RedToggle]: {
+        height: 0.08255,
+        width: 0.08255,
+        scale: 2.0
+      },
+      [Element.YellowToggle]: {
+        height: 0.08255,
+        width: 0.08255,
+        scale: 2.0
+      },
     },
     borderColors: {
       [Element.RedYellowPin]: "rgba(255, 165, 0, .8)",
@@ -115,6 +133,9 @@ export const config = {
       [Element.BlueYellowPin]: "rgba(0, 119, 200, .8)",
       [Element.YellowPin]: "rgba(255, 220, 0, .8)",
       [Element.RedBluePin]: "rgba(162, 107, 255, .8)",
+      [Element.BlueToggle]: "rgba(0, 119, 200, .8)",
+      [Element.RedToggle]: "rgba(255, 88, 88, .8)",
+      [Element.YellowToggle]: "rgba(255, 220, 0, .8)",
     },
     backgroundColors: {
       [Element.RedYellowPin]: "rgba(255, 165, 0, .3)",
@@ -122,6 +143,9 @@ export const config = {
       [Element.BlueYellowPin]: "rgba(0, 119, 200, .3)",
       [Element.YellowPin]: "rgba(255, 220, 0, .3)",
       [Element.RedBluePin]: "rgba(162, 107, 255, .3)",
+      [Element.BlueToggle]: "rgba(0, 119, 200, .3)",
+      [Element.RedToggle]: "rgba(255, 88, 88, .3)",
+      [Element.YellowToggle]: "rgba(255, 220, 0, .3)",
     },
     label: {
       textColors: {
@@ -134,6 +158,9 @@ export const config = {
         [Element.BlueYellowPin]: "BlueYellowPin",
         [Element.YellowPin]: "YellowPin",
         [Element.RedBluePin]: "RedBluePin",
+        [Element.BlueToggle]: "BlueToggle",
+        [Element.RedToggle]: "RedToggle",
+        [Element.YellowToggle]: "YellowToggle",
       },
     },
   },

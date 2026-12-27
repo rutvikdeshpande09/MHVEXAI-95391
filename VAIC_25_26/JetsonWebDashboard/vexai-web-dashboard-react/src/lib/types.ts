@@ -4,6 +4,9 @@ export enum Element {
   BlueYellowPin = 2,
   YellowPin = 3,
   RedBluePin = 4,
+  BlueToggle = 5,
+  RedToggle = 6,
+  YellowToggle = 7,
 }
 
 export enum Direction {

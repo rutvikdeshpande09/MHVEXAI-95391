@@ -3,3 +3,6 @@ Cup
 BlueYellowPin
 YellowPin
 RedBluePin
+BlueToggle
+RedToggle
+YellowToggle

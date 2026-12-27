@@ -31,6 +31,9 @@ const DetectionLayer = ({ fieldWidth, fieldHeight }: DetectionLayerProps) => {
       case Element.BlueYellowPin:
       case Element.YellowPin:
       case Element.RedBluePin:
+      case Element.BlueToggle:
+      case Element.RedToggle:
+      case Element.YellowToggle:
         return pinPickup;
       default:
         break;
