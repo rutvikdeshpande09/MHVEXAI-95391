@@ -82,7 +82,7 @@ class V5GPS:
         # Main method to run the GPS data reading and processing
         # Includes connection establishment, data reading, coordinate transformation, and status handling
         # Setting local variables for GPS Offset from global
-        count = 1
+        waiting = False
 
         while self.__started:
             port = self.__dev
@@ -91,17 +91,17 @@ class V5GPS:
                 if(port == None):
                     from serial.tools.list_ports import comports
                     devices = [dev for dev in comports() if "GPS" in dev.description and "User" in dev.description]
-                    if(len(devices) == 0 and count <= 5):
-                        print("No GPS detected.")
-                        time.sleep(1)  # Wait for 1 second before retrying
-                        count += 1
-                        continue
-                    elif(count > 5):
+                    if(len(devices) == 0):
+                        # Keep looking forever, the GPS may be plugged in later
                         self.__isConnected = False
-                        return None  # Return None if no devices found after 5 tries
-                    else:
-                        self.__isConnected = True
-                        port = devices[0].device
+                        if(not waiting):
+                            print("No GPS detected. Waiting for one...")
+                            waiting = True
+                        time.sleep(1)  # Wait for 1 second before retrying
+                        continue
+                    waiting = False
+                    self.__isConnected = True
+                    port = devices[0].device
 
                 print("Connecting to ", port)
 
@@ -157,12 +157,13 @@ class V5GPS:
                             self.__positionLock.release()
 
             # To close the serial port gracefully, use Ctrl+C to break the loop
-            except serial.SerialException as e:
-                print("Could not connect to ", port, ". Exception: ", e)
+            # Catch everything: an uncaught error would end this thread and the link with it
+            except Exception as e:
+                print("Connection problem on ", port, ". Exception: ", e)
                 self.__isConnected = False
                 time.sleep(1)
         
-            if(self.__ser.isOpen()):
+            if(self.__ser is not None and self.__ser.isOpen()):
                 self.__ser.close()
 
             self.__frameCount = 0

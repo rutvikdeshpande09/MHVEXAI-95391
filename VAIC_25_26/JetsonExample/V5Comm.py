@@ -153,7 +153,7 @@ class V5SerialComms:
         self.__thread.start()
 
     def __run(self):
-        count = 1
+        waiting = False
         while self.__started:  # Continue running while the thread is started
             port = self.__dev
             try:
@@ -163,16 +163,15 @@ class V5SerialComms:
                     devices = [dev for dev in comports() if "V5" in dev.description and "User" in dev.description]
                     # self.devices = [dev for dev in comports()]
                     # print(self.devices)
-                    if(len(devices) == 0 and count <= 5):
-                        print("No V5 Brain detected.")
+                    if(len(devices) == 0):
+                        # Keep looking forever, the Brain may be powered on or plugged in later
+                        if(not waiting):
+                            print("No V5 Brain detected. Waiting for one...")
+                            waiting = True
                         time.sleep(1)  # Wait for 1 second before retrying
-                        count += 1
                         continue
-                    elif(count > 5):
-                        return None  # Return None if no devices found after 5 tries
-                        break
-                    else:
-                        port = devices[0].device  # Return None if no devices found after 3 tries
+                    waiting = False
+                    port = devices[0].device
                     
                 print("Connecting to ", port)
 
@@ -183,7 +182,7 @@ class V5SerialComms:
 
                 while self.__started:  # Continue reading while thread is started
                     # Read data from the serial port
-                    data = self.__ser.readline().decode("utf-8").rstrip()
+                    data = self.__ser.readline().decode("utf-8", errors="ignore").rstrip()
                     # print(data)
                     if(data == "AA55CC3301"):
                         #send data
@@ -195,11 +194,12 @@ class V5SerialComms:
 
 
             # To close the serial port gracefully, use Ctrl+C to break the loop
-            except serial.SerialException as e:
-                print("Could not connect to ", port, ". Exception: ", e)
+            # Catch everything: an uncaught error would end this thread and the link with it
+            except Exception as e:
+                print("Connection problem on ", port, ". Exception: ", e)
                 time.sleep(1)    # Wait for 1 second before retrying
         
-            if(self.__ser.isOpen()):
+            if(self.__ser is not None and self.__ser.isOpen()):
                 self.__ser.close()    # Close the serial port if open
 
         print("V5SerialComms thread stopped.")

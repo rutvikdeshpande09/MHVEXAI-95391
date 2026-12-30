@@ -89,10 +89,11 @@ class Processing:
             self.VALUE = (100 - abs(newHSV.v)) / 100
 
     def project_color_to_depth(self, depth_data, pixel):
-        row, col = pixel
+        # Both the input and the returned pixel are in RealSense (x, y) order, i.e. (column, row)
+        x, y = pixel
         depth_pixel = tuple(map(int, rs.rs2_project_color_pixel_to_depth_pixel(depth_data, 
                             self.depth_scale, 0.05, 3, self.depth_intrin, self.color_intrin, self.color_to_depth_extrin, 
-                            self.depth_to_color_extrin, [row, col])))
+                            self.depth_to_color_extrin, [x, y])))
         return depth_pixel
 
     def get_depth(self, detection: rawDetection, depth_img):
@@ -111,11 +112,11 @@ class Processing:
         right = int(detection.x) + width * high_limit_x // 100
 
         # Extract depth values and scale them
-        top_left = self.project_color_to_depth(self.depth_frame_aligned.get_data(), (top, left))
-        bottom_right = self.project_color_to_depth(self.depth_frame_aligned.get_data(), (bottom, right))
+        top_left = self.project_color_to_depth(self.depth_frame_aligned.get_data(), (left, top))
+        bottom_right = self.project_color_to_depth(self.depth_frame_aligned.get_data(), (right, bottom))
 
-        r1, c1 = top_left
-        r2, c2 = bottom_right
+        c1, r1 = top_left
+        c2, r2 = bottom_right
         depth_img = depth_img[r1:r2, c1:c2]
         depth_img = depth_img * self.depth_scale
         # Filter non-zero depth values
