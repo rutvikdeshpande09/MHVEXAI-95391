@@ -123,34 +123,41 @@ void moveToPosition(double target_x, double target_y, double target_theta = -1) 
     Drivetrain.turnToHeading(target_theta, rotationUnits::deg, 10, velocityUnits::pct);
 }
 
-// Function to find the target object based on type and return its record
-DETECTION_OBJECT findTarget(OBJECT type){
-    DETECTION_OBJECT target;
+// Function to find the closest object of a type and copy its record into target
+// Returns false, leaving target unchanged, if no object of that type is detected
+bool findTarget(OBJECT type, DETECTION_OBJECT &target){
+    bool found = false;
     static AI_RECORD local_map;
     jetson_comms.get_data(&local_map);
     double lowestDist = 1000000;
     // Iterate through detected objects to find the closest target of the specified type
     for(int i = 0; i < local_map.detectionCount; i++) {
-        double distance = distanceTo(local_map.detections[i].mapLocation.x, local_map.detections[i].mapLocation.y);
+        // mapLocation is in meters, distanceTo expects centimeters
+        double distance = distanceTo(local_map.detections[i].mapLocation.x*100, local_map.detections[i].mapLocation.y*100);
         if (distance < lowestDist && local_map.detections[i].classID == (int) type) {
             target = local_map.detections[i];
             lowestDist = distance;
+            found = true;
         }
     }
-    return target;
+    return found;
 }
 
 // Function to drive to an object based on detection
 void goToObject(OBJECT type){
-    DETECTION_OBJECT target = findTarget(type);
+    DETECTION_OBJECT target;
+    bool found = findTarget(type, target);
     // If no target found, turn and try to find again
-    if (target.mapLocation.x == 0 && target.mapLocation.y == 0){
+    if (!found){
         //Drivetrain.turnFor(45, rotationUnits::deg, 50, velocityUnits::pct);
         Drivetrain.turn(turnType::left);
         wait(2, sec);
         Drivetrain.stop();
-        target = findTarget(type);
+        found = findTarget(type, target);
     }
+    // Still nothing to drive to, so stay put
+    if (!found)
+        return;
     // Move to the detected target's position
     moveToPosition(target.mapLocation.x*100, target.mapLocation.y*100);
 }
